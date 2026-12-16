@@ -13,17 +13,43 @@ const { checkForAuhtenticationCookie } = require("./middlewares/authentication")
 const app = express();
 const PORT = process.env.PORT || 8000;
 
-// MongoDB Connection
-console.log("🔗 Connecting to MongoDB...");
-mongoose.connect(process.env.MONGO_URL)
-    .then(() => {
-        console.log("✅ MongoDB Connected");
-        console.log("Database:", mongoose.connection.db.databaseName);
-    })
-    .catch(err => console.log(err));
-// View Engine Setup
+
 app.set('view engine', 'ejs');
-app.set('views', path.resolve('./views'));
+app.set('views', path.join(__dirname, 'views'));
+
+
+async function startServer() {
+    try {
+        const mongoUrl = process.env.MONGO_URL;
+
+        if (!mongoUrl) {
+            throw new Error("MONGO_URL is missing from .env");
+        }
+
+        console.log("🔗 Connecting to MongoDB...");
+
+        await mongoose.connect(mongoUrl, {
+            serverSelectionTimeoutMS: 15000
+        });
+
+        console.log("✅ MongoDB Connected");
+        console.log(
+            "Database:",
+            mongoose.connection.db.databaseName
+        );
+
+        app.listen(PORT, () => {
+            console.log(`🚀 Server Started at PORT: ${PORT}`);
+            console.log(`📍 Visit: http://localhost:${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("❌ MongoDB Connection Failed:", error.message);
+        process.exit(1);
+    }
+}
+
+
 
 // Middleware - ORDER MATTERS!
 // 1. Body parsing middlewares (MUST be before routes)
@@ -84,3 +110,5 @@ app.listen(PORT, () => {
     console.log(`🚀 Server Started at PORT: ${PORT}`);
     console.log(`📍 Visit: http://localhost:${PORT}`);
 });
+
+startServer();
