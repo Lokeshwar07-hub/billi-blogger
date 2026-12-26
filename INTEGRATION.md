@@ -34,6 +34,6 @@ The existing database has no description, category, tags, drafts, likes, bookmar
 
 ## Deployment configuration
 
-The frontend uses TanStack Start with the Lovable Vite/Nitro Cloudflare-oriented preset. The least disruptive deployment is a separate frontend deployment with the existing Express service continuing to serve its EJS routes and `/api` on Render. Set the frontend's `VITE_API_BASE_URL` to the Render backend origin. Set backend `FRONTEND_ORIGINS` to the exact deployed frontend origin. For cross-site cookies, also set `COOKIE_SAME_SITE=none` and `COOKIE_SECURE=true`. Local development can use the default `lax` cookie setting.
+The frontend uses TanStack Start with the Lovable Vite/Nitro wrapper, explicitly pinned to Nitro's `node-server` preset for Render. Deploy it as a Node web service with the frontend folder as its root directory, build command `npm run build`, and start command `node .output/server/index.mjs`. Nitro reads Render's injected `PORT`; set `NITRO_HOST=0.0.0.0` in the frontend service environment so it binds on all interfaces. The existing Express service continues to serve its EJS routes and `/api` on Render. Set the frontend's `VITE_API_BASE_URL` to the Render backend origin. Set backend `FRONTEND_ORIGINS` to the exact deployed frontend origin. For cross-site cookies, also set `COOKIE_SAME_SITE=none` and `COOKIE_SECURE=true`. Local development can use the default `lax` cookie setting.
 
 No production service, environment value, database, or deployment was changed as part of this integration.
