@@ -35,12 +35,10 @@ BilliBlogger is a full-stack blogging web application that allows users to explo
 | Render | Application deployment |
 
 ## 📸 Screenshots
-
-<img width="1364" height="602" alt="image" src="https://github.com/user-attachments/assets/d00809a5-beb1-4eba-834a-70853634bee9" />
-<img width="1350" height="600" alt="image" src="https://github.com/user-attachments/assets/a4000239-e87d-47f0-8592-e63d20de5f01" />
-<img width="1352" height="598" alt="image" src="https://github.com/user-attachments/assets/39200086-6ba0-473a-855a-4c5337de362d" />
-<img width="1334" height="598" alt="image" src="https://github.com/user-attachments/assets/498e8b5b-8814-4a39-9fcb-d96fa0981f95" />
-
+<img width="2060" height="1470" alt="image" src="https://github.com/user-attachments/assets/b4e7e91d-3cc7-4658-af2f-5c1fa1e9d546" />
+<img width="1906" height="1422" alt="image" src="https://github.com/user-attachments/assets/3a5ecc50-78bc-4b78-99e9-2479b440108a" />
+<img width="2026" height="1460" alt="image" src="https://github.com/user-attachments/assets/fd17f5fc-530e-4467-8115-879851f441e7" />
+<img width="2068" height="1474" alt="image" src="https://github.com/user-attachments/assets/07441065-30ba-4fb6-9d4c-e17fe1f62958" />
 
 
 ## 🚀 Getting Started
