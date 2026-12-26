@@ -8,6 +8,7 @@ const cookieParser = require("cookie-parser");
 const Blog = require('./models/blog');
 const userRoute = require('./routes/user');
 const blogRoute = require('./routes/blog');
+const apiRoute = require('./routes/api');
 const { checkForAuhtenticationCookie } = require("./middlewares/authentication");
 
 const app = express();
@@ -57,6 +58,25 @@ app.use(express.urlencoded({ extended: true })); // ← Added extended: true for
 app.use(express.json()); // ← Added for JSON requests
 app.use(cookieParser());
 
+// The Lovable frontend may be deployed on a separate origin. Keep this explicit and
+// credential-aware so the existing httpOnly token cookie remains the auth mechanism.
+app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    const allowedOrigins = (process.env.FRONTEND_ORIGINS || '').split(',').map(value => value.trim()).filter(Boolean);
+    if (origin && allowedOrigins.includes(origin)) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Vary', 'Origin');
+        res.setHeader('Access-Control-Allow-Credentials', 'true');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+        res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+    }
+    if (req.method === 'OPTIONS') return res.sendStatus(origin && allowedOrigins.includes(origin) ? 204 : 403);
+    if (origin && req.path.startsWith('/api') && !['GET', 'HEAD'].includes(req.method) && !allowedOrigins.includes(origin)) {
+        return res.status(403).json({ error: 'This frontend origin is not allowed.' });
+    }
+    next();
+});
+
 const methodOverride = require('method-override');
 app.use(methodOverride('_method'));
 
@@ -87,6 +107,7 @@ app.get('/', async (req, res) => {
 
 app.use('/user', userRoute);
 app.use('/blog', blogRoute);
+app.use('/api', apiRoute);
 
 // 404 Handler
 app.use((req, res) => {
@@ -103,12 +124,6 @@ app.use((err, req, res, next) => {
         return res.status(400).send(err.message);
     }
     res.status(500).send('Server error: ' + err.message);
-});
-
-// Start server
-app.listen(PORT, () => {
-    console.log(`🚀 Server Started at PORT: ${PORT}`);
-    console.log(`📍 Visit: http://localhost:${PORT}`);
 });
 
 startServer();
